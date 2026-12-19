@@ -1,0 +1,126 @@
+// Для ребрендинга меняйте значения здесь. Цены указаны в рублях, объём — в мл.
+const SITE_CONFIG = {
+  brand: {
+    brandName: 'RIFF',
+    get logoText() { return this.brandName; },
+    logoSubtext: 'Specialty Coffee',
+    tagline: 'Тёмная обжарка. Чистый ритм.',
+    heroTitle: 'Тёмная\nобжарка.',
+    heroAccent: 'Чистый ритм.',
+    heroSubtitle: 'Выбрать кофе',
+    origin: 'Эфиопия Гуджи',
+    botUsername: 'riff_coffee_barista_bot',
+  },
+  // Демо-данные. Перед публикацией замените адрес, график и сорт зерна.
+  contacts: { address: 'Москва, ул. Садовая, 12', phone: '', hours: 'Ежедневно с 8:00 до 22:00', socials: [] },
+  // В корзине предлагаем готовые варианты в размере M, а в меню оставляем выбор гостю.
+  hits: ['03', '06', '09'],
+  moods: [
+    { title: 'Максимум бодрости', items: ['01', '04', '10'] },
+    { title: 'Сладкий и сливочный', items: ['05', '06', '07', '12'] },
+    { title: 'Освежиться со льдом', items: ['08', '09', '10', '11'] },
+  ],
+  specs: {
+    pressure: 9, temperature: 93, seconds: 28, dose: 18, milk: 62, minutes: 3,
+  },
+  sizes: ['S', 'M', 'L'],
+  // Порядок добавок — часть протокола бота. Индекс 0 соответствует младшему биту.
+  addons: [
+    { name: 'Кокосовое молоко', price: 70 },
+    { name: 'Миндальное молоко', price: 70 },
+    { name: 'Овсяное молоко', price: 60 },
+    { name: 'Безлактозное молоко', price: 50 },
+    { name: 'Взбитые сливки / сырная пенка', price: 60 },
+    { name: 'Тёртый шоколад', price: 30 },
+    { name: 'Ванильный сироп', price: 40 },
+    { name: 'Солёная карамель', price: 40 },
+    { name: 'Доп. шот эспрессо', price: 70 },
+  ],
+  // В массивах volumes и prices значения идут по порядку S, M, L.
+  menuItems: [
+    {
+      id: '01', name: 'Эспрессо Классик', categories: ['hot'],
+      image: './assets/images/menu-01-espresso.jpg',
+      description: 'Короткий пролив. Плотная крема, фундук и горький шоколад.',
+      notes: 'Горький шоколад · Фундук', strength: 5, sweetness: 1,
+      volumes: [30, 60, 90], prices: [150, 210, 270],
+    },
+    {
+      id: '02', name: 'Американо', categories: ['hot'],
+      image: './assets/images/menu-02-americano.jpg',
+      description: 'Сначала горячая вода, сверху эспрессо. В послевкусии — какао.',
+      notes: 'Какао · Жареный миндаль', strength: 4, sweetness: 1,
+      volumes: [200, 300, 400], prices: [180, 220, 260],
+    },
+    {
+      id: '03', name: 'Капучино', categories: ['hot'],
+      image: './assets/images/menu-03-cappuccino.jpg',
+      description: 'Эспрессо под плотной молочной пеной. Вкус жареного ореха.',
+      notes: 'Молоко · Лесной орех', strength: 3, sweetness: 2,
+      volumes: [200, 300, 400], prices: [230, 280, 330],
+    },
+    {
+      id: '04', name: 'Флэт Уайт', categories: ['hot'],
+      image: './assets/images/menu-04-flat-white.jpg',
+      description: 'Двойной шот, немного молока и тонкая пена. Кофе на первом плане.',
+      notes: 'Тёмный шоколад · Сливки', strength: 4, sweetness: 2,
+      volumes: [160, 220, 300], prices: [260, 310, 360],
+    },
+    {
+      id: '05', name: 'Фирменный Латте', categories: ['hot', 'signature'],
+      image: './assets/images/menu-05-latte.jpg',
+      description: 'Вливаем эспрессо в горячее молоко. Мягкий вкус топлёных сливок.',
+      notes: 'Топлёное молоко · Ирис', strength: 2, sweetness: 3,
+      volumes: [250, 350, 450], prices: [250, 310, 370],
+    },
+    {
+      id: '06', name: 'Раф Солёная карамель', categories: ['hot', 'signature'],
+      image: './assets/images/menu-06-raf-caramel.jpg',
+      description: 'Взбиваем шот со сливками и карамелью. Сверху — щепотка морской соли.',
+      notes: 'Карамель · Морская соль', strength: 2, sweetness: 5,
+      volumes: [250, 350, 450], prices: [310, 360, 410],
+    },
+    {
+      id: '07', name: 'Раф Цитрус и ваниль', categories: ['hot', 'signature'],
+      image: './assets/images/menu-07-raf-citrus.jpg',
+      description: 'Эспрессо, сливки, ваниль. Свежую цедру натираем в стакан.',
+      notes: 'Цедра · Ваниль', strength: 2, sweetness: 4,
+      volumes: [250, 350, 450], prices: [320, 370, 420],
+    },
+    {
+      id: '08', name: 'Айс Кокосовый Матча Эспрессо', categories: ['cold', 'signature'],
+      image: './assets/images/menu-08-matcha-espresso.jpg',
+      description: 'Кокосовое молоко, матча и эспрессо со льдом. Перемешай перед глотком.',
+      notes: 'Кокос · Матча', strength: 3, sweetness: 3,
+      volumes: [300, 400, 500], prices: [350, 410, 470],
+    },
+    {
+      id: '09', name: 'Эспрессо-Тоник', categories: ['cold'],
+      image: './assets/images/menu-09-espresso-tonic.jpg',
+      description: 'Лёд, сухой тоник, эспрессо и долька лайма. С лёгкой горчинкой.',
+      notes: 'Лайм · Хинная горечь', strength: 3, sweetness: 2,
+      volumes: [250, 350, 450], prices: [290, 340, 390],
+    },
+    {
+      id: '10', name: 'Колд Брю', categories: ['cold'],
+      image: './assets/images/menu-10-cold-brew.jpg',
+      description: 'Завариваем в холодной воде 16 часов. Слива, какао и чистый финиш.',
+      notes: 'Слива · Какао', strength: 4, sweetness: 1,
+      volumes: [200, 300, 400], prices: [270, 320, 370],
+    },
+    {
+      id: '11', name: 'Бамбл Кофе', categories: ['cold', 'signature'],
+      image: './assets/images/menu-11-bumble.jpg',
+      description: 'Апельсиновый сок, лёд и шот эспрессо. Немного карамели на дне.',
+      notes: 'Апельсин · Карамель', strength: 3, sweetness: 4,
+      volumes: [250, 350, 450], prices: [310, 370, 430],
+    },
+    {
+      id: '12', name: 'Мокка Тёмный шоколад', categories: ['hot', 'signature'],
+      image: './assets/images/menu-12-mocha.jpg',
+      description: 'Растапливаем шоколад в эспрессо. Добавляем молоко и стружку какао.',
+      notes: 'Шоколад · Молоко', strength: 3, sweetness: 4,
+      volumes: [250, 350, 450], prices: [290, 350, 410],
+    },
+  ],
+};

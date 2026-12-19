@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кофейня</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <!-- Локальная логика не ждёт ответа CDN. Анимации подключаются отдельно. -->
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/deeplink.js"></script>
+  <script defer src="./js/app.js"></script>
+  <script defer src="./js/animations.js"></script>
+  <script defer src="./js/motion.js"></script>
+</head>
+<body>
+  <!-- Векторные значки наследуют цвет текста. Один рисунок можно повторять через use. -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Контуры в долях ширины и высоты фото сохраняют форму на любом экране. -->
+    <clipPath id="lid-mask" clipPathUnits="objectBoundingBox">
+      <path d="M.322 .16 C.319 .07 .68 .07 .68 .16 Q.708 .174 .708 .201 Q.72 .223 .711 .239 C.673 .318 .328 .318 .289 .239 Q.28 .223 .292 .201 Q.292 .174 .322 .16Z"/>
+    </clipPath>
+    <clipPath id="foam-mask" clipPathUnits="objectBoundingBox">
+      <path d="M.313 .38 C.313 .3 .687 .3 .687 .38 L.682 .411 C.672 .484 .328 .484 .318 .411Z"/>
+    </clipPath>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M3 13l9 9 9-9"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M5 8l2 14h10l2-14M4 4h16l1 4H3l1-4Zm2 0 1-2h10l1 2M6 12h12m-12 6h12"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M2 7h4m5 0h11M2 17h11m5 0h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 9v5l3 2M10 2h4m-2 0v3m6 2 2-2"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3q2-.8 1.6 1.5l-3 15.2q-.4 2-2.4.9l-6-4.4q-1-.8 0-1.7L18 8q.6-.8-.4-.4l-9.2 6q-.9.6-2 .2L2 12.5q-1.9-.6 0-1.5Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM3 16V3h13"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+  </svg>
+
+  <!-- Маска открывает контур снизу вверх. Двигается только прямоугольник внутри clipPath. -->
+  <div class="loader" hidden role="dialog" aria-modal="true" aria-label="Заставка">
+    <button class="skip">Пропустить <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 8 7-8 7M18 5v14"/></svg></button>
+    <div class="intro-art" aria-hidden="true">
+      <svg class="still-life" viewBox="0 0 240 200">
+        <defs>
+          <clipPath id="cup-reveal"><rect width="240" height="200"/></clipPath>
+          <linearGradient id="wash" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="currentColor" stop-opacity=".26"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#cup-reveal)" class="cup-art">
+          <path fill="url(#wash)" d="M75 64 87 166Q120 174 153 166L165 64Z"/>
+          <path d="M71 65Q120 71 169 65l-2-12q-47-7-94 0ZM77 52l4-11q39-6 78 0l4 11M89 160q31 6 62 0"/>
+          <path class="cup-band" d="M78 93q43 5 84 0l-4 35q-38 6-76 0Z"/>
+          <path d="M106 113h6l4-9 5 16 4-12 3 5h6"/>
+        </g>
+        <g class="rye">
+          <path d="M77 172Q44 130 34 68M34 68l-3-24M29 85 15 57m26 27 2-29M32 102 11 76m37 27 4-31M38 118 12 95m43 23 5-28"/>
+          <g fill="url(#wash)">
+            <path d="M35 77Q24 65 31 52Q40 61 35 77Z"/>
+            <path d="M39 93Q25 89 21 73Q36 78 39 93ZM39 93Q35 79 44 66Q49 82 39 93Z"/>
+            <path d="M45 111Q26 107 19 88Q39 93 45 111ZM45 111Q41 93 52 82Q56 99 45 111Z"/>
+            <path d="M53 128Q31 125 23 107Q42 109 53 128ZM53 128Q49 112 60 99Q65 117 53 128Z"/>
+            <path d="M67 155Q41 148 28 130Q50 132 67 155Z"/>
+          </g>
+        </g>
+        <g class="bean">
+          <ellipse cx="187" cy="145" rx="33" ry="22" transform="rotate(-37 187 145)" fill="url(#wash)"/>
+          <path d="M163 164C170 136 202 156 211 126M166 166C179 144 202 159 213 130"/>
+        </g>
+      </svg>
+      <i class="intro-rule"></i>
+      <span class="logo" data-config="brand.logoText"></span>
+    </div>
+    <div class="intro-lines">
+      <p>Зерно. Огонь. <span data-config="specs.pressure"></span> бар.</p>
+      <p>До первого глотка — <span data-config="specs.minutes"></span> минуты.</p>
+    </div>
+  </div>
+  <div class="aura" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="logo" href="#home" data-config="brand.logoText"></a>
+    <nav id="nav" aria-label="Разделы сайта">
+      <a href="#inside">Внутри стакана</a>
+      <a href="#journey">Путь зерна</a>
+      <a href="#menu">Меню</a>
+    </nav>
+    <button class="basket-toggle" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#bag"/></svg><span>Корзина</span><b id="count">0</b>
+    </button>
+    <button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Навигация"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <video id="pour" autoplay muted loop playsinline poster="./assets/images/hero-start.jpg"
+             src="./assets/video/hero-pour.mp4" aria-label="Бариста наливает эспрессо и рисует молоком лист на пене"></video>
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i>В кофемолке <span data-config="brand.origin"></span><span class="temp"><span data-config="specs.temperature"></span>°C</span></p>
+        <h1><span data-config="brand.heroTitle"></span> <em data-config="brand.heroAccent"></em></h1>
+        <p class="lead">Отбираем зёрна вручную. От заказа<br>до первого глотка — <span data-config="specs.minutes"></span> минуты.</p>
+        <a class="cta" href="#menu"><span data-config="brand.heroSubtitle"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="chapters" aria-label="Разделы">
+        <a href="#home" aria-label="Главная" aria-current="location">01</a>
+        <a href="#inside" aria-label="Внутри стакана">02</a>
+        <a href="#journey" aria-label="Путь зерна">03</a>
+        <a href="#menu" aria-label="Меню">04</a>
+      </div>
+      <div class="player">
+        <button aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button>
+        <div class="track"><i></i></div>
+        <span>00:00</span>
+      </div>
+      <a href="#inside" class="scroll-hint" aria-label="Листать вниз"><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <div class="dock">
+        <ul class="facts">
+          <li><svg aria-hidden="true"><use href="#cup"/></svg><span><b data-config="menuItems.length"></b> напитков</span></li>
+          <li><svg aria-hidden="true"><use href="#tune"/></svg><span><b data-config="addons.length"></b> добавок</span></li>
+          <li><svg aria-hidden="true"><use href="#clock"/></svg><span><b data-config="specs.minutes"></b> мин</span></li>
+        </ul>
+        <a class="quiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>Подобрать кофе с бариста<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <!-- В исходном HTML вся схема видна. При наличии GSAP слои разъедутся при прокрутке. -->
+    <section id="inside" class="inside">
+      <div class="section-title"><p class="index">02 / 04</p><h2>Внутри <br>стакана</h2></div>
+      <div class="diagram">
+        <div class="layers"><img loading="lazy" src="./assets/images/cup-exploded.jpg" alt="Крышка, молочная пена, эспрессо и стакан в разрезе"></div>
+        <ol>
+          <li><small>01</small>Крышка</li>
+          <li><small>02</small>Микропена<strong><span data-config="specs.milk"></span>°C</strong></li>
+          <li><small>03</small>Двойной шот<strong><span data-config="specs.dose"></span> г</strong></li>
+          <li><small>04</small>Термостакан</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="journey" aria-label="Путь зерна">
+      <div class="story">
+        <div class="story-top"><p class="index">03 / 04 &nbsp; Путь зерна</p><div class="track"><i></i></div></div>
+        <article>
+          <img loading="lazy" src="./assets/images/process-beans.jpg" alt="Зелёные и обжаренные кофейные зёрна на камне">
+          <div><small>01 / 04</small><h2>Отбор</h2><p>Начинаем с горсти. Треснувшие зёрна убираем вручную, остальные пробуем в чашке.</p></div>
+        </article>
+        <article>
+          <img loading="lazy" src="./assets/images/process-roasting.jpg" alt="Обжарка кофейных зёрен на огне">
+          <div><small>02 / 04</small><h2>Ручная<br>обжарка</h2><p>Слышишь треск, как у попкорна? Пора убавить огонь.</p></div>
+        </article>
+        <article>
+          <img loading="lazy" src="./assets/images/process-extraction.jpg" alt="Эспрессо стекает из портафильтра в стакан">
+          <div><small>03 / 04</small><h2>Экстракция<br><span data-config="specs.pressure"></span> бар</h2><p>На сетке — <span data-config="specs.dose"></span> г кофе. Вода — <span data-config="specs.temperature"></span>°C. Через <span data-config="specs.seconds"></span> секунд пробуем шот.</p></div>
+        </article>
+        <article>
+          <img loading="lazy" src="./assets/images/process-ready.jpg" alt="Готовый стакан кофе с рисунком на молочной пене">
+          <div><small>04 / 04</small><h2>Готовый<br>стакан</h2>
+            <a class="cta" href="#menu"><span>Хотите заказать? Выбирайте свой вариант</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <div class="ticker"><div></div></div>
+
+    <section class="menu" id="menu">
+      <div class="menu-top">
+        <div><p class="index">04 / 04</p><h2>Меню</h2></div>
+        <div class="filters" role="group" aria-label="Категории">
+          <button data-filter="all" aria-pressed="true">Все</button>
+          <button data-filter="hot" aria-pressed="false">Горячие</button>
+          <button data-filter="cold" aria-pressed="false">Холодные</button>
+          <button data-filter="signature" aria-pressed="false">Фирменные</button>
+        </div>
+      </div>
+      <!-- Подбор меняет порядок карточек. Все остальные напитки остаются доступны. -->
+      <div class="picker">
+        <div class="picker-title"><h3>Чего хочется?</h3>
+          <a class="quiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>Подобрать с ИИ-бариста<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="moods" role="group" aria-label="Подбор по настроению"></div>
+        <p class="matches" role="status"></p>
+      </div>
+      <div class="catalog"></div>
+    </section>
+  </main>
+  <footer>
+    <span class="watermark" data-config="brand.logoText" aria-hidden="true"></span>
+    <div class="footer-main">
+      <div class="contacts">
+        <p class="index">Кофейня <span data-config="brand.brandName"></span></p>
+        <h3 data-config="contacts.address"></h3>
+        <p data-config="contacts.hours"></p>
+      </div>
+      <div class="barista">
+        <h3>Спросить <em>бариста</em></h3>
+        <p>Кислее или мягче? ИИ-бариста задаст пару вопросов и подскажет, что взять.</p>
+        <a class="quiz" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#plane"/></svg>Открыть в Telegram<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <a class="logo" href="#home" data-config="brand.logoText"></a>
+      <span data-config="brand.logoSubtext"></span>
+      <a href="#home" class="up" aria-label="Наверх"><svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- dialog даёт закрытие по Escape и удерживает фокус клавиатуры внутри окна. -->
+  <dialog id="builder" aria-labelledby="drink-name">
+    <button class="dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="product-photo"></div>
+    <form>
+      <div class="options">
+        <h3 id="drink-name"></h3><p class="description"></p>
+        <fieldset><legend>Размер</legend><div class="sizes"></div></fieldset>
+        <fieldset><legend>Добавки</legend><div class="addons"></div></fieldset>
+      </div>
+      <button class="cta submit"><span>В корзину</span><output id="price"></output></button>
+    </form>
+  </dialog>
+  <dialog id="basket" aria-labelledby="basket-title">
+    <div class="bill">
+      <div class="bill-top"><h3 id="basket-title">Корзина</h3><button class="dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+      <div class="rows"></div>
+      <div class="summary">
+        <p>Итого <output id="total"></output></p>
+        <button id="copy-bill"><svg aria-hidden="true"><use href="#copy"/></svg>Скопировать чек</button>
+        <textarea hidden readonly aria-label="Текст чека для ручного копирования"></textarea>
+        <a id="checkout" class="cta" target="_blank" rel="noopener"><span>Оформить в Telegram</span><svg aria-hidden="true"><use href="#plane"/></svg></a>
+      </div>
+      <div class="empty"><h3>С чего начать?</h3><p>Три хита в размере M. Добавь одним нажатием.</p><div class="hits"></div><a href="#menu" class="cta"><span>Открыть всё меню</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="toast" role="status"></div>
+    </div>
+  </dialog>
+</body>
+</html>

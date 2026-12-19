@@ -1,0 +1,41 @@
+/* Общие краски, типографика и геометрия сайта. Зелёный оставляем для тонких линий и света. */
+:root {
+  color-scheme: dark;
+  --bg: #080A0B;
+  --surface: #111416;
+  --text: #F3ECE4;
+  --cream: #DEC3A2;
+  --muted: #B5B2AC;
+  --petrol: #135E52;
+  --emerald: #1D8A78;
+  --black: #000;
+  --line: rgb(255 255 255 / 9%);
+  --hairline: rgb(255 255 255 / 20%);
+  --glass: rgb(8 10 11 / 88%);
+  --shade: rgb(0 0 0 / 72%);
+  --soft: rgb(0 0 0 / 24%);
+  --glow: rgb(29 138 120 / 15%);
+  --warm: rgb(222 195 162 / 10%);
+  --gold-line: rgb(222 195 162 / 45%);
+  --veil: rgb(17 20 22 / 58%);
+  --button: linear-gradient(115deg, var(--text), var(--cream));
+  --legacy: Arial, Helvetica, sans-serif;
+  --sans: Manrope, var(--legacy);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --logo: 'Arial Black', var(--legacy);
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --gutter: clamp(20px, 5.55vw, 124px);
+  --section: clamp(64px, 8vw, 144px);
+  --gap: clamp(14px, 1.65vw, 32px);
+  --pad: clamp(20px, 2.4vw, 40px);
+  --header: clamp(76px, 10.8svh, 106px);
+  --dock: clamp(88px, 12svh, 116px);
+  --card: 24px;
+  --control: 16px;
+  --pill: 999px;
+  --round: 50%;
+  --ease: cubic-bezier(.22,.75,.22,1);
+}
+@media (max-width: 700px) {
+  :root { --header: 70px; --dock: 130px; --card: 20px; }
+}
