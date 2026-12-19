@@ -89,38 +89,32 @@ function cursorGlow() {
   document.documentElement.addEventListener('pointerleave', () => aura.classList.remove('active'));
 }
 
-function player(video) {
-  const button = $('.player button');
-  const bar = $('.player i');
-  const time = $('.player span');
-  let manualPause = motionPreference.matches;
-  let visible = true;
-  let frame;
-  function tick() {
-    const seconds = video.currentTime;
-    bar.style.transform = 'scaleX(' + (seconds / video.duration || 0) + ')';
-    const label = '00:' + String(Math.floor(seconds)).padStart(2, '0');
-    if (time.textContent !== label) time.textContent = label;
-    if (!video.paused) frame = requestAnimationFrame(tick);
+function setupBackgroundVideo(video) {
+  // У исходного ролика разные первый и последний кадры. Перед повтором открываем
+  // постер под видео, затем loop сам начинает следующий круг без ручной перемотки.
+  let fade;
+  video.addEventListener('timeupdate', () => {
+    const left = video.duration - video.currentTime;
+    if (left > .8 || !Number.isFinite(left)) {
+      fade?.cancel();
+      fade = null;
+    } else if (!fade && !motionPreference.matches) {
+      fade = video.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: Math.max(0, left * 1000 - 35), easing: 'ease-in-out', fill: 'forwards',
+      });
+    }
+  });
+  video.addEventListener('seeked', () => {
+    fade?.cancel();
+    fade = null;
+  });
+  // Сохраняем системное ограничение движения. Управления по клику у фона нет.
+  function syncMotion() {
+    if (motionPreference.matches) video.pause();
+    else video.play().catch(() => { /* При запрете автозапуска виден постер. */ });
   }
-  function update() {
-    const paused = video.paused;
-    button.setAttribute('aria-label', paused ? 'Воспроизвести' : 'Пауза');
-    $('.player path').setAttribute('d', paused ? 'M6 4 19 12 6 20Z' : 'M8 5v14m8-14v14');
-    cancelAnimationFrame(frame);
-    tick();
-  }
-  function sync() {
-    if (manualPause || !visible) video.pause();
-    else video.play().catch(update);
-    update();
-  }
-  button.onclick = () => { manualPause = !video.paused; sync(); };
-  video.onplay = video.onpause = update;
-  motionPreference.addEventListener('change', () => { manualPause = motionPreference.matches; sync(); });
-  // За пределами первого экрана останавливаем и декодер видео, и индикатор.
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(video);
-  sync();
+  motionPreference.addEventListener('change', syncMotion);
+  syncMotion();
 }
 
 function setupMotion() {
@@ -128,10 +122,11 @@ function setupMotion() {
   gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia();
   setupCupAnimation(media);
+  setupMobileJourney(media);
   media.add({
     desktop: '(min-width: 861px)',
     mobile: '(max-width: 860px)',
-    allowed: '(prefers-reduced-motion: no-preference) and (min-height: 621px)',
+    allowed: '(prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 621px)',
   }, context => {
     const { allowed, mobile } = context.conditions;
     if (!allowed) return;
@@ -191,7 +186,7 @@ async function loadLibrary(name) {
 document.addEventListener('DOMContentLoaded', () => {
   const video = $('#pour');
   const playIntro = intro();
-  player(video);
+  setupBackgroundVideo(video);
   cursorGlow();
   loadLibrary('gsap').then(async ready => {
     if (!ready) return;

@@ -95,8 +95,11 @@
 
   <main>
     <section class="hero" id="home">
-      <video id="pour" autoplay muted loop playsinline poster="./assets/images/hero-start.jpg"
-             src="./assets/video/hero-pour.mp4" aria-label="Бариста наливает эспрессо и рисует молоком лист на пене"></video>
+      <!-- Один декодер видео. На стыке цикла под ним виден тот же стартовый кадр. -->
+      <div class="hero-film" aria-hidden="true">
+        <video id="pour" autoplay muted loop playsinline disablepictureinpicture
+               poster="./assets/images/hero-start.jpg" src="./assets/video/hero-pour.mp4"></video>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow"><i></i>В кофемолке <span data-config="brand.origin"></span><span class="temp"><span data-config="specs.temperature"></span>°C</span></p>
         <h1><span data-config="brand.heroTitle"></span> <em data-config="brand.heroAccent"></em></h1>
@@ -108,11 +111,6 @@
         <a href="#inside" aria-label="Внутри стакана">02</a>
         <a href="#journey" aria-label="Путь зерна">03</a>
         <a href="#menu" aria-label="Меню">04</a>
-      </div>
-      <div class="player">
-        <button aria-label="Пауза"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button>
-        <div class="track"><i></i></div>
-        <span>00:00</span>
       </div>
       <a href="#inside" class="scroll-hint" aria-label="Листать вниз"><svg aria-hidden="true"><use href="#down"/></svg></a>
       <div class="dock">
@@ -141,25 +139,33 @@
 
     <section id="journey" aria-label="Путь зерна">
       <div class="story">
-        <div class="story-top"><p class="index">03 / 04 &nbsp; Путь зерна</p><div class="track"><i></i></div></div>
+        <div class="story-top">
+          <p class="index"><span>03 / 04 &nbsp; </span>Путь зерна</p>
+          <a class="story-skip" href="#menu">Пропустить →</a>
+          <div class="track"><i></i></div>
+        </div>
         <article>
           <img loading="lazy" src="./assets/images/process-beans.jpg" alt="Зелёные и обжаренные кофейные зёрна на камне">
           <div><small>01 / 04</small><h2>Отбор</h2><p>Начинаем с горсти. Треснувшие зёрна убираем вручную, остальные пробуем в чашке.</p></div>
         </article>
         <article>
           <img loading="lazy" src="./assets/images/process-roasting.jpg" alt="Обжарка кофейных зёрен на огне">
-          <div><small>02 / 04</small><h2>Ручная<br>обжарка</h2><p>Слышишь треск, как у попкорна? Пора убавить огонь.</p></div>
+          <div><small>02 / 04</small><h2>Ручная <br>обжарка</h2><p>Слышишь треск, как у попкорна? Пора убавить огонь.</p></div>
         </article>
         <article>
           <img loading="lazy" src="./assets/images/process-extraction.jpg" alt="Эспрессо стекает из портафильтра в стакан">
-          <div><small>03 / 04</small><h2>Экстракция<br><span data-config="specs.pressure"></span> бар</h2><p>На сетке — <span data-config="specs.dose"></span> г кофе. Вода — <span data-config="specs.temperature"></span>°C. Через <span data-config="specs.seconds"></span> секунд пробуем шот.</p></div>
+          <div><small>03 / 04</small><h2>Экстракция <br><span data-config="specs.pressure"></span> бар</h2><p>На сетке — <span data-config="specs.dose"></span> г кофе. Вода — <span data-config="specs.temperature"></span>°C. Через <span data-config="specs.seconds"></span> секунд пробуем шот.</p></div>
         </article>
         <article>
           <img loading="lazy" src="./assets/images/process-ready.jpg" alt="Готовый стакан кофе с рисунком на молочной пене">
-          <div><small>04 / 04</small><h2>Готовый<br>стакан</h2>
+          <div><small>04 / 04</small><h2>Готовый <br>стакан</h2>
             <a class="cta" href="#menu"><span>Хотите заказать? Выбирайте свой вариант</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </article>
+        <div class="story-controls">
+          <button class="story-hint">Листайте шаги <span>↓ / →</span></button>
+          <div class="story-dots" role="group" aria-label="Этапы пути зерна"></div>
+        </div>
       </div>
     </section>
     <div class="ticker"><div></div></div>
